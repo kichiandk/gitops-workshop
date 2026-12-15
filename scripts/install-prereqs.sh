@@ -68,10 +68,10 @@ install_linux() {
   echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/$k8s_minor/deb/ /" |
     sudo tee /etc/apt/sources.list.d/kubernetes.list >/dev/null
 
-  curl -fsSL https://baltocdn.com/helm/signing.asc |
-    sudo gpg --dearmor --yes -o /usr/share/keyrings/helm.gpg
-  echo "deb [arch=$arch signed-by=/usr/share/keyrings/helm.gpg] https://baltocdn.com/helm/stable/debian/ all main" |
-    sudo tee /etc/apt/sources.list.d/helm-stable-debian.list >/dev/null
+  curl -fsSL https://packages.buildkite.com/helm-linux/helm-debian/gpgkey | gpg --dearmor |
+    sudo tee /usr/share/keyrings/helm.gpg > /dev/null
+  echo "deb [signed-by=/usr/share/keyrings/helm.gpg] https://packages.buildkite.com/helm-linux/helm-debian/any/ any main" |
+    sudo tee /etc/apt/sources.list.d/helm-stable-debian.list
 
   curl -fsSL https://apt.releases.hashicorp.com/gpg |
     sudo gpg --dearmor --yes -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
